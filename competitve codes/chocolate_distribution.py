@@ -1,0 +1,29 @@
+#Link: https://www.geeksforgeeks.org/problems/chocolate-distribution-problem3825/1
+
+
+def find_min_diff(arr,m):
+    n = len(arr)
+
+    if n == 0 or m == 0:
+        return 0
+    
+    if n < m:
+        return -1
+    
+    arr.sort()
+
+    min_diff = float('inf')
+        
+    for i in range(n-m+1):
+        diff = arr[i+m-1] - arr[i]
+        
+        if diff < min_diff:
+            min_diff = diff
+
+    return min_diff
+
+arr = [3, 4, 1, 9, 56, 7, 9, 12]
+m = 5
+
+print(find_min_diff(arr, m))
+    
